@@ -22,22 +22,26 @@ operation = input(
 
 if operation == "t":
     choice = input(
-        "Choose Celsius to Fahrenheit (C), Fahrenheit to Celsius (F) or Fahrenheit to Rankine (R)? "
+        "Choose Celsius to Fahrenheit (C), Fahrenheit to Celsius (F), Fahrenheit to Rankine (R) or Celsius to Kelvin (K)? "
     ).strip().lower()
 
     if choice == "c":
         celsius = float(input("Degrees Celsius: "))
-        print(f"{celsius} C = {(celsius * 9 / 5) + 32} F")
+        cel = (celsius*9/5)+32
+        print("Celsius:", round(cel, 2))
     elif choice == "f":
         fahrenheit = float(input("Degrees Fahrenheit: "))
         c = (fahrenheit - 32)*(5/9)
         print("Degrees Celsuis:", round(c, 2))
     elif choice == "r":
         rankine = float(input("Degrees Fahrenheit: "))
-        #r=fahrenheit+460.67
         print("Rankine:", round((rankine + 460.67), 2))    
+    elif choice == "k":
+        kelvin = float(input("Degrees Celsius: "))
+        kel = kelvin + 274.15
+        print("Kelvin:", round(kel, 2))
     else:
-        raise ValueError("Please choose C or F.")
+        raise ValueError("Please choose C, F, R, or K.")
 elif operation == "p":
     weight = float(input("Weight on Earth in newtons: "))
     print(f"Earth: {weight} N")
