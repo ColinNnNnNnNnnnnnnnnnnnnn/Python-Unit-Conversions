@@ -15,13 +15,14 @@ newtons=0.224809 #converts newtons to lbf
 kg=0.10197 #newtons on earth to kg
 slug=14.5939029 #kg to slug
 
+
 operation = input(
     "Choose temperature (T), planet weight (P), or unit conversion (U): "
 ).strip().lower()
 
 if operation == "t":
     choice = input(
-        "Convert Celsius to Fahrenheit (C), Fahrenheit to Celsius (F), or both (B)? "
+        "Choose Celsius to Fahrenheit (C), Fahrenheit to Celsius (F) or Fahrenheit to Rankine (R)? "
     ).strip().lower()
 
     if choice == "c":
@@ -30,13 +31,12 @@ if operation == "t":
     elif choice == "f":
         fahrenheit = float(input("Degrees Fahrenheit: "))
         print(f"{fahrenheit} F = {(fahrenheit - 32) * 5 / 9} C")
-    elif choice == "b":
-        celsius = float(input("Degrees Celsius: "))
-        fahrenheit = float(input("Degrees Fahrenheit: "))
-        print(f"{celsius} C = {(celsius * 9 / 5) + 32} F")
-        print(f"{fahrenheit} F = {(fahrenheit - 32) * 5 / 9} C")
+    elif choice == "r":
+        rankine = float(input("Degrees Fahrenheit: "))
+        #r=fahrenheit+460.67
+        print("Rankine:", round((rankine + 460.67), 2))    
     else:
-        raise ValueError("Please choose C, F, or B.")
+        raise ValueError("Please choose C or F.")
 elif operation == "p":
     weight = float(input("Weight on Earth in newtons: "))
     print(f"Earth: {weight} N")
