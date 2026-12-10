@@ -6,8 +6,8 @@ venus_g=8.87
 mars_g=3.72
 
 #temp input
-C=20
-F=95
+#C=float(input("Degrees Celsius: "))
+#F=float(input("Degrees Fahrenheit: "))
 
 #unit conversions
 lbf=4.4482216 #converts lbf to newtons
@@ -15,23 +15,59 @@ newtons=0.224809 #converts newtons to lbf
 kg=0.10197 #newtons on earth to kg
 slug=14.5939029 #kg to slug
 
-#temp conversions
-def Fahrenheit():
-    f_out=(C*(9/5))+32
-    print(f_out)
-def Celsius():
-    c_out=(F-32)*(5/9)
-    print (c_out)
-    
-#weight in newtons on earth
-weight=690
+operation = input(
+    "Choose temperature (T), planet weight (P), or unit conversion (U): "
+).strip().lower()
 
-#conversions
-moon_weight=weight*moon_g/earth_g
-mars_weight=weight*mars_g/earth_g
-venus_weight=weight*venus_g/earth_g
-mercury_weight=weight*mercury_g/earth_g
-mass_kg=weight*kg
-mass_slug=mass_kg*slug
+if operation == "t":
+    choice = input(
+        "Convert Celsius to Fahrenheit (C), Fahrenheit to Celsius (F), or both (B)? "
+    ).strip().lower()
 
-#commands
+    if choice == "c":
+        celsius = float(input("Degrees Celsius: "))
+        print(f"{celsius} C = {(celsius * 9 / 5) + 32} F")
+    elif choice == "f":
+        fahrenheit = float(input("Degrees Fahrenheit: "))
+        print(f"{fahrenheit} F = {(fahrenheit - 32) * 5 / 9} C")
+    elif choice == "b":
+        celsius = float(input("Degrees Celsius: "))
+        fahrenheit = float(input("Degrees Fahrenheit: "))
+        print(f"{celsius} C = {(celsius * 9 / 5) + 32} F")
+        print(f"{fahrenheit} F = {(fahrenheit - 32) * 5 / 9} C")
+    else:
+        raise ValueError("Please choose C, F, or B.")
+elif operation == "p":
+    weight = float(input("Weight on Earth in newtons: "))
+    print(f"Earth: {weight} N")
+    for planet, gravity in (
+        ("Moon", moon_g),
+        ("Mercury", mercury_g),
+        ("Venus", venus_g),
+        ("Mars", mars_g),
+    ):
+        print(f"{planet}: {weight * gravity / earth_g} N")
+elif operation == "u":
+    print(
+        "Conversions: 1) lbf to N  2) N to lbf  3) Earth weight in N to kg"
+        "  4) Earth weight in N to slugs  5) kg to slugs  6) slugs to kg"
+    )
+    conversion = input("Choose a conversion (1-6): ").strip()
+    value = float(input("Value to convert: "))
+
+    if conversion == "1":
+        print(f"{value} lbf = {value * lbf} N")
+    elif conversion == "2":
+        print(f"{value} N = {value * newtons} lbf")
+    elif conversion == "3":
+        print(f"{value} N = {value * kg} kg")
+    elif conversion == "4":
+        print(f"{value} N = {value * kg / slug} slugs")
+    elif conversion == "5":
+        print(f"{value} kg = {value / slug} slugs")
+    elif conversion == "6":
+        print(f"{value} slugs = {value * slug} kg")
+    else:
+        raise ValueError("Please choose a conversion from 1 to 6.")
+else:
+    raise ValueError("Please choose T, P, or U.")
