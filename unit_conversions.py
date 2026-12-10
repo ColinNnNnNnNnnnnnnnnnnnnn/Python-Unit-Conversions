@@ -30,7 +30,8 @@ if operation == "t":
         print(f"{celsius} C = {(celsius * 9 / 5) + 32} F")
     elif choice == "f":
         fahrenheit = float(input("Degrees Fahrenheit: "))
-        print(f"{fahrenheit} F = {(fahrenheit - 32) * 5 / 9} C")
+        c = (fahrenheit - 32)*(5/9)
+        print("Degrees Celsuis:", round(c, 2))
     elif choice == "r":
         rankine = float(input("Degrees Fahrenheit: "))
         #r=fahrenheit+460.67
